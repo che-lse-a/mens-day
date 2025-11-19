@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy International Day!</title>
+  <style>
+    :root{
+      --bg1: linear-gradient(135deg,#FFDEE9 0%, #B5FFFC 100%);
+      --card-bg: rgba(255,255,255,0.85);
+      --accent: #FF6B6B;
+      --accent-2: #4D96FF;
+      --text: #123;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(17,24,39,0.12);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-sans);
+      background:var(--bg1);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:1100px;
+      background:var(--card-bg);
+      border-radius:calc(var(--radius));
+      box-shadow:var(--shadow);
+      padding:28px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* hero text */
+    .hero{
+      padding:8px 12px;
+    }
+    h1{
+      margin:0 0 10px 0;
+      font-size:clamp(28px,4vw,48px);
+      line-height:1.02;
+      letter-spacing:-0.02em;
+      color:var(--text);
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      font-size:clamp(14px,2vw,18px);
+      color:rgba(18,34,52,0.75);
+    }
+
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      appearance:none;
+      border:0;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+    /* card right - image / celebration */
+    .celebrate{
+      min-height:320px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .stage{
+      width:320px;height:320px;border-radius:220px;
+      background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.9), rgba(255,255,255,0.6) 30%, rgba(255,255,255,0.15) 60%);
+      display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .balloons{position:absolute;inset:0;pointer-events:none}
+
+    /* simple floating confetti pieces */
+    .confetti{
+      position:absolute;inset:0;pointer-events:none;
+    }
+    .piece{
+      position:absolute;opacity:0.95;transform-origin:center;animation:fall 3s linear infinite;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-20vh) rotate(0) scale(1)}
+      50%{opacity:1}
+      100%{transform:translateY(120vh) rotate(720deg) scale(0.9)}
+    }
+
+    /* little decorative footer */
+    .footer-note{font-size:13px;color:rgba(18,34,52,0.6);margin-top:14px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .celebrate{order:-1}
+      .stage{margin:0 auto}
+    }
+
+    /* accessible focus states */
+    .btn:focus{outline:3px solid rgba(77,150,255,0.18);outline-offset:3px}
+
+    /* subtle entrance animation */
+    .card{animation:pop .6s cubic-bezier(.2,.9,.2,1)}
+    @keyframes pop{0%{transform:translateY(10px) scale(.995);opacity:0}100%{transform:none;opacity:1}}
+
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <section class="hero">
+      <h1 id="title">🎉 Happy International Day !</h1>
+      <p class="lead">Celebrate together — share joy, kindness, and small acts that make the world a little friendlier. This little page is a colorful, accessible greeting you can reuse for any international day.</p>
+
+      <div class="cta-row" aria-hidden="false">
+        <button class="btn btn-primary" onclick="shareMessage()">Share Wish</button>
+        <button class="btn btn-ghost" onclick="downloadCard()">Download as Image</button>
+      </div>
+
+      <p class="footer-note">Tip: Press the <kbd>Share Wish</kbd> button to copy a friendly message you can paste anywhere.</p>
+    </section>
+
+    <aside class="celebrate" aria-hidden="true">
+      <div class="stage" aria-hidden="true">
+        <!-- Simple decorative SVG: smiling globe -->
+        <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Smiling globe illustration" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#FFD3B4"/>
+              <stop offset="1" stop-color="#FFB4C6"/>
+            </linearGradient>
+          </defs>
+          <circle cx="110" cy="100" r="80" fill="url(#g)" stroke="rgba(0,0,0,0.06)" stroke-width="2"/>
+          <g transform="translate(40,70)" fill="#123">
+            <circle cx="30" cy="10" r="6"/>
+            <circle cx="90" cy="10" r="6"/>
+            <path d="M20 40 Q60 70 100 40" stroke="#123" stroke-width="5" fill="transparent" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="confetti" aria-hidden="true">
+        <!-- A few confetti pieces, positioned and animated -->
+        <div class="piece" style="left:8%; top:-10%; width:10px; height:16px; background:var(--accent); border-radius:2px; animation-delay:0s;"></div>
+        <div class="piece" style="left:22%; top:-20%; width:8px; height:12px; background:var(--accent-2); border-radius:2px; animation-delay:0.2s"></div>
+        <div class="piece" style="left:45%; top:-25%; width:12px; height:10px; background:#FFD166; border-radius:2px; animation-delay:0.3s"></div>
+        <div class="piece" style="left:68%; top:-15%; width:8px; height:14px; background:#06D6A0; border-radius:2px; animation-delay:0.15s"></div>
+        <div class="piece" style="left:82%; top:-30%; width:10px; height:18px; background:#9B5DE5; border-radius:2px; animation-delay:0.4s"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Share a friendly message by copying to clipboard
+    function shareMessage(){
+      const message = `Happy International Day! 🌍\nWishing you joy, kindness, and a day filled with small moments that matter.`;
+      navigator.clipboard?.writeText(message).then(()=>{
+        alert('A shareable wish was copied to your clipboard — paste it anywhere!');
+      }).catch(()=>{
+        // fallback
+        prompt('Copy this message:', message);
+      });
+    }
+
+    // Minimal download-as-image fallback (tries to convert the card to SVG image via foreignObject)
+    function downloadCard(){
+      try{
+        const card = document.querySelector('.card');
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'><foreignObject width='100%' height='100%'>${new XMLSerializer().serializeToString(card)}</foreignObject></svg>`;
+        const blob = new Blob([svg], {type:'image/svg+xml'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'happy-international-day.svg'; document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      }catch(e){
+        alert('Unable to generate image in this browser. Try taking a screenshot instead.');
+      }
+    }
+  </script>
+</body>
+</html>
